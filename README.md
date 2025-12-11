@@ -56,7 +56,7 @@ Logs include:
 - Names and contents of uploaded files
 - File download URLs and actions
 - Session metadata (timestamps, IP addresses, etc.)
-- 
+ 
 This enables complete session reconstruction and facilitates deeper threat analysis.
 
 Simulated Attacker Behavior
@@ -66,7 +66,7 @@ To demonstrate honeypot functionality, simulated attacker actions were performed
 - An attempt was made to download a malicious script
 - Execution failed due to Cowrie’s restricted environment
 - The simulated attacker attempted to remove evidence and disconnect
-- 
+  
 Despite these actions, Cowrie preserved full details of the script and associated activity, highlighting the value of deceptive systems for capturing attacker intent.
 
 HTTP Honeypot Deployment (Tanner, Snare, Redis, PHP Sandbox)
@@ -86,7 +86,7 @@ In this lab, the honeypot was formed using:
 - Tanner, which processes and analyzes captured payloads
 - Redis, which stores event data
 - A PHP sandbox, which supports the execution environment required for some attacks
-- 
+  
 Service Validation
 
 Proper functioning of the honeypot stack was confirmed by verifying that:
@@ -95,7 +95,7 @@ Proper functioning of the honeypot stack was confirmed by verifying that:
 - Tanner was receiving and processing events
 - Redis was storing attacker request metadata
 - The PHP sandbox was available for scripted interactions
-- 
+ 
 Only when all services operated together could the honeypot accurately capture and replay web-based attack sessions.
 
 Local File Inclusion (LFI) Testing
@@ -129,7 +129,7 @@ Nikto, a widely used web server vulnerability scanner, was used to probe the HTT
 - Known vulnerability signatures
 - Path probing and directory enumeration
 - Misconfigurations typical attackers might exploit
-- 
+ 
 Additionally, the lab involved modifying the web server header to "Apache" and verifying Nikto's detection of the new banner.
 
 Attacker Behavior Analysis and Threat Intelligence Capture
@@ -141,7 +141,7 @@ During simulated compromise of the honeypot environment, attackers attempted to 
 - NGINX
 - MySQL
 - Erlang
-- 
+  
 This shows how attackers often investigate system components to determine further exploitation paths.
 
 Snare Statistics and Command Trends
