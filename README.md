@@ -46,6 +46,8 @@ Cowrie was deployed and configured so that multiple services could run in tandem
 - Confirming Cowrie's virtual shell environment was functioning
 Screenshots were taken to show system processes and listening ports.
 
+<img width="723" height="431" alt="Image" src="https://github.com/user-attachments/assets/b816ac5d-3803-4d1f-95b2-539a87ac1be7" />
+
 Database Logging
 
 Cowrie relies on a database to store structured logs of every attacker interaction. By recording events externally, the honeypot can preserve data even when the attacker attempts to delete their artifacts.
@@ -95,6 +97,9 @@ Proper functioning of the honeypot stack was confirmed by verifying that:
 - Tanner was receiving and processing events
 - Redis was storing attacker request metadata
 - The PHP sandbox was available for scripted interactions
+
+<img width="724" height="435" alt="Image" src="https://github.com/user-attachments/assets/f3d94aab-8eab-42ab-9f16-296554768d04" />
+
  
 Only when all services operated together could the honeypot accurately capture and replay web-based attack sessions.
 
@@ -110,6 +115,10 @@ The lab simulated an LFI attack:
 
 This confirmed that the honeypot could detect and log malicious file access attempts.
 
+<img width="754" height="437" alt="Image" src="https://github.com/user-attachments/assets/db98191d-4dc4-4569-9a95-48eec670233a" />
+
+<img width="732" height="468" alt="Image" src="https://github.com/user-attachments/assets/4b0c5998-b515-4010-a790-061519e31a51" />
+
 Detection of External Malicious Resource Loading
 
 One observed attack pattern involved attempting to load an external resource via a malicious URL:
@@ -122,6 +131,8 @@ Network Exposure and Attack Simulation
 Firewall and NAT Configuration
 To expose the honeypots to simulated external network traffic, firewall and NAT rules were configured. The system provided feedback confirming the rules were successfully applied. This step was important because it  enabled realistic attack paths.
 
+<img width="726" height="434" alt="Image" src="https://github.com/user-attachments/assets/91bb9525-9dc9-4a28-b426-5686250bd2ab" />
+
 Vulnerability Scanning with Nikto
 Nikto, a widely used web server vulnerability scanner, was used to probe the HTTP honeypot. These scans provided data on:
 
@@ -129,6 +140,9 @@ Nikto, a widely used web server vulnerability scanner, was used to probe the HTT
 - Known vulnerability signatures
 - Path probing and directory enumeration
 - Misconfigurations typical attackers might exploit
+
+
+<img width="716" height="411" alt="Image" src="https://github.com/user-attachments/assets/3ecf4bd4-3d1f-4bff-80b1-bbb0de7e8b2a" />
  
 Additionally, the lab involved modifying the web server header to "Apache" and verifying Nikto's detection of the new banner.
 
@@ -144,6 +158,8 @@ During simulated compromise of the honeypot environment, attackers attempted to 
   
 This shows how attackers often investigate system components to determine further exploitation paths.
 
+<img width="717" height="408" alt="Image" src="https://github.com/user-attachments/assets/861ea898-437c-4a78-9958-a599eceacce4" />
+
 Snare Statistics and Command Trends
 
 Tanner and Snare provide statistical summaries of attacker input, including:
@@ -152,11 +168,16 @@ Tanner and Snare provide statistical summaries of attacker input, including:
 - Common attack patterns
 - Total number of events captured
 - Success rates of different attack types
-- 
+  
 These statistics offer insight into whether attackers are using automated tools, custom payloads, or known exploit kits.
+
+<img width="736" height="308" alt="Image" src="https://github.com/user-attachments/assets/37ba4ca4-bca7-420f-b273-fb96e2ad42d3" />
+
 
 Brute-Force Credential Attempts
 
 The honeypot captured numerous SSH login attempts. Among the most common username/password combinations was:
 root / secret
 This aligns with common brute-force patterns observed in real-world attack traffic.
+
+<img width="719" height="438" alt="Image" src="https://github.com/user-attachments/assets/79a8482e-0add-440e-bb3b-8b1dee5ba4ad" />
